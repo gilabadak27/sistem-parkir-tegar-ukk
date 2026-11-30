@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\AreaParkirs\Tables;
 
+use App\Models\AreaParkir;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -23,7 +24,15 @@ class AreaParkirsTable
                 TextColumn::make('nama_area')
                     ->searchable(),
                 TextColumn::make('kapasitas')
-                    ->searchable(),
+                    ->searchable()
+                    ->state(function (AreaParkir $record): string {
+                        $terisi = $record->transaksi()
+                                            ->where('status', 'aktif')
+                                            ->count();
+                        $tersedia = max(0, $record->kapasitas - $terisi);
+
+                        return "{$terisi} terisi / {$record->kapasitas} total ({$tersedia} tersedia)";
+                    }),
             ])
             ->filters([
                 TrashedFilter::make(),
