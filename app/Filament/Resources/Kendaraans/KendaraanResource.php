@@ -24,7 +24,7 @@ class KendaraanResource extends Resource
     #[Override]
     public static function canAccess(): bool
     {
-        return auth()->user()?->isAdmin() ?? false;
+        return auth()->user()?->isPetugas() ?? false;
     }
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
