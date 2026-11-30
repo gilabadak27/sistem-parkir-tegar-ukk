@@ -20,15 +20,17 @@ class AreaParkirsTable
     {
         return $table
             ->columns([
-                //
                 TextColumn::make('nama_area')
                     ->searchable(),
+                TextColumn::make('jenisKendaraan.nama_jenis')
+                    ->label('Jenis kendaraan')
+                    ->placeholder('Belum ditentukan'),
                 TextColumn::make('kapasitas')
                     ->searchable()
                     ->state(function (AreaParkir $record): string {
                         $terisi = $record->transaksi()
-                                            ->where('status', 'aktif')
-                                            ->count();
+                            ->where('status', 'aktif')
+                            ->count();
                         $tersedia = max(0, $record->kapasitas - $terisi);
 
                         return "{$terisi} terisi / {$record->kapasitas} total ({$tersedia} tersedia)";

@@ -2,11 +2,15 @@
 
 namespace App\Filament\Resources\Transaksis\Schemas;
 
+use App\Models\AreaParkir;
 use App\Models\Kendaraan;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Illuminate\Validation\Rule;
 
 class TransaksiForm
 {
@@ -20,6 +24,8 @@ class TransaksiForm
                     ->searchable()
                     ->preload()
                     ->required()
+                    ->live()
+                    ->afterStateUpdated(fn (Set $set) => $set('area_parkir_id', null))
                     ->createOptionForm([
                         Select::make('jenis_kendaraan_id')
                             ->relationship('jenisKendaraan', 'nama_jenis')
@@ -44,9 +50,23 @@ class TransaksiForm
                         ->authorize(fn (): bool => auth()->user()?->isPetugas() ?? false)),
 
                 Select::make('area_parkir_id')
-                    ->relationship('areaParkir', 'nama_area')
                     ->label('Area parkir')
-                    ->required(),
+                    ->options(fn (Get $get): array => AreaParkir::query()
+                        ->where('jenis_kendaraan_id', Kendaraan::query()
+                            ->whereKey($get('kendaraan_id'))
+                            ->value('jenis_kendaraan_id'))
+                        ->orderBy('nama_area')
+                        ->pluck('nama_area', 'id')
+                        ->all())
+                    ->disabled(fn (Get $get): bool => blank($get('kendaraan_id')))
+                    ->required()
+                    ->rules(fn (Get $get): array => filled($get('kendaraan_id'))
+                        ? [Rule::exists('area_parkirs', 'id')
+                            ->where('jenis_kendaraan_id', Kendaraan::query()
+                                ->whereKey($get('kendaraan_id'))
+                                ->value('jenis_kendaraan_id'))
+                            ->whereNull('deleted_at')]
+                        : []),
             ]);
     }
 }
