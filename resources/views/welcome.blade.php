@@ -15,11 +15,7 @@
         <header class="relative z-10 border-b border-[#192f46]/8 bg-[#f5f7fa]">
             <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-12" aria-label="Navigasi utama">
                 <a href="#beranda" class="flex items-center gap-3" aria-label="Sistem Parkir RS UII, ke beranda">
-                    <span class="flex size-11 items-center justify-center rounded-2xl bg-[#143e68] text-[#e7c568] shadow-lg shadow-[#143e68]/10">
-                        <svg class="size-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M5 20V4h7a5 5 0 0 1 0 10H9m0 0v6m0-6h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </span>
+                    <img class="size-12" src="{{ asset('images/Logo-UII-Asli.webp') }}" alt="Logo RS UII">
                     <span class="leading-tight">
                         <span class="block font-[Manrope] text-lg font-extrabold tracking-tight">RS UII</span>
                         <span class="block text-[10px] font-semibold tracking-[0.18em] text-[#738193] uppercase">Sistem informasi parkir</span>

@@ -41,6 +41,11 @@ class TransaksiObserver
     public function deleted(Transaksi $transaksi): void
     {
         //
+        LogAktivitas::create([
+            'user_id' => auth()->id(),
+            'aktivitas' => 'Transaksi dihapus: '.$transaksi->kendaraan->plat_nomor,
+            'waktu_aktivitas' => now(),
+        ]);
     }
 
     /**
@@ -49,6 +54,11 @@ class TransaksiObserver
     public function restored(Transaksi $transaksi): void
     {
         //
+        LogAktivitas::create([
+            'user_id' => auth()->id(),
+            'aktivitas' => 'Transaksi dikembalikan: '.$transaksi->kendaraan->plat_nomor,
+            'waktu_aktivitas' => now(),
+        ]);
     }
 
     /**
@@ -57,5 +67,10 @@ class TransaksiObserver
     public function forceDeleted(Transaksi $transaksi): void
     {
         //
+        LogAktivitas::create([
+            'user_id' => auth()->id(),
+            'aktivitas' => 'Transaksi dihapus permanen: '.$transaksi->kendaraan->plat_nomor,
+            'waktu_aktivitas' => now(),
+        ]);
     }
 }

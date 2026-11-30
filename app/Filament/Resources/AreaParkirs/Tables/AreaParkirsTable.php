@@ -31,7 +31,7 @@ class AreaParkirsTable
                                             ->count();
                         $tersedia = max(0, $record->kapasitas - $terisi);
 
-                        return "{$terisi} terisi / {$record->kapasitas} total ({$tersedia} tersedia)";
+                        return "{$tersedia}";
                     }),
             ])
             ->filters([

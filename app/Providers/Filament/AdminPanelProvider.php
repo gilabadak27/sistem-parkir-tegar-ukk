@@ -28,7 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandLogo(asset('images/Logo-UII-Asli.webp'))
+            // ->brandLogo(asset('images/Logo-UII-Asli.webp'))
             ->brandName('RS-UII')
             ->colors([
                 'primary' => Color::Green,
