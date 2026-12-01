@@ -23,6 +23,11 @@ class JenisKendaraan extends Model
         return $this->hasMany(Kendaraan::class);
     }
 
+    public function areaParkir(): HasMany
+    {
+        return $this->hasMany(AreaParkir::class);
+    }
+
     public function tarif(): HasOne
     {
         return $this->hasOne(Tarif::class);
